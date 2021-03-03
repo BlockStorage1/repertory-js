@@ -11,7 +11,6 @@ test(`construction fails if pool size is <= 1`, () => {
 });
 
 test(`error on socket release is ignored`, async () => {
-
   const conn = new connection_pool(2, '', 20000);
   let invoked = false;
   jest.spyOn(conn.pool, 'acquire').mockImplementation(() => {
@@ -33,11 +32,29 @@ test(`error on socket release is ignored`, async () => {
   expect(invoked).toBeTruthy();
 });
 
-test(`send fails if acquire fails`, async () => {
+test(`connection pool send fails if socket acquire fails`, async () => {
   const conn = new connection_pool(2, '', 20000);
   jest.spyOn(conn.pool, 'acquire').mockImplementation(() => {
     throw new Error('mock acquire exception');
   });
+
+  await expect(conn.send('', new packet())).rejects.toThrow(Error);
+});
+
+test(`connection pool send fails when connection send fails`, async () => {
+  const conn = new connection_pool(2, '', 20000);
+  jest.spyOn(conn.pool, 'acquire').mockImplementation(() => {
+    return {
+      release: () => {
+      },
+    }
+  });
+
+  const mock_send = jest.fn();
+  connection.prototype.send = async () => {
+    return mock_send();
+  };
+  mock_send.mockRejectedValue(new Error('mock send failed'));
 
   await expect(conn.send('', new packet())).rejects.toThrow(Error);
 });
