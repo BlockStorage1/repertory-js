@@ -5,8 +5,15 @@
   "scripts": {
     "test": "jest"
   },
-  "keywords": [],
+  "keywords": [
+    "siacoin",
+    "sia",
+    "scprime",
+    "repertory",
+    "library"
+  ],
   "author": "scott.e.graves@protonmail.com",
+  "homepage": "https://bitbucket.org/blockstorage/repertory-js",
   "license": "MIT",
   "dependencies": {
     "@babel/runtime": "^7.13.9",
