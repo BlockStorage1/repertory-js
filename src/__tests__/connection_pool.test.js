@@ -19,7 +19,7 @@ test(`error on socket release is ignored`, async () => {
         invoked = true;
         throw new Error('mock release error');
       },
-    }
+    };
   });
 
   const mock_send = jest.fn();
@@ -45,9 +45,8 @@ test(`connection pool send fails when connection send fails`, async () => {
   const conn = new connection_pool(2, '', 20000);
   jest.spyOn(conn.pool, 'acquire').mockImplementation(() => {
     return {
-      release: () => {
-      },
-    }
+      release: () => {},
+    };
   });
 
   const mock_send = jest.fn();

@@ -17,8 +17,12 @@ export default class file {
 
   async close() {
     if (this.handle !== null) {
-      const result = await ops.close_file(this.conn, this.remote_path,
-                                          this.handle, this.thread_id);
+      const result = await ops.close_file(
+        this.conn,
+        this.remote_path,
+        this.handle,
+        this.thread_id
+      );
       if (result === 0) {
         this.handle = null;
       }
@@ -30,38 +34,59 @@ export default class file {
 
   async get_size() {
     if (this.handle === null) {
-      return Promise.reject(new Error('\'get_size()\' failed: invalid handle'));
+      return Promise.reject(new Error("'get_size()' failed: invalid handle"));
     }
 
     const attrs = await ops.get_file_attributes(
-        this.conn, this.handle, this.remote_path, this.thread_id);
+      this.conn,
+      this.handle,
+      this.remote_path,
+      this.thread_id
+    );
     return attrs.size;
   }
 
   async read(offset, length) {
     if (this.handle === null) {
-      return Promise.reject(new Error('\'read()\' failed: invalid handle'));
+      return Promise.reject(new Error("'read()' failed: invalid handle"));
     }
 
-    return ops.read_file(this.conn, this.handle, this.remote_path, offset,
-                         length, this.thread_id);
+    return ops.read_file(
+      this.conn,
+      this.handle,
+      this.remote_path,
+      offset,
+      length,
+      this.thread_id
+    );
   }
 
   async truncate(length) {
     if (this.handle === null) {
-      return Promise.reject(new Error('\'truncate()\' failed: invalid handle'));
+      return Promise.reject(new Error("'truncate()' failed: invalid handle"));
     }
 
-    return ops.truncate_file(this.conn, this.handle, this.remote_path, length,
-                             this.thread_id);
+    return ops.truncate_file(
+      this.conn,
+      this.handle,
+      this.remote_path,
+      length,
+      this.thread_id
+    );
   }
 
   async write(offset, buffer) {
     if (this.handle === null) {
-      return Promise.reject(new Error('\'write()\' failed: invalid handle'));
+      return Promise.reject(new Error("'write()' failed: invalid handle"));
     }
 
-    return ops.write_file(this.conn, this.handle, this.remote_path, offset,
-                          buffer, this.thread_id);
+    return ops.write_file(
+      this.conn,
+      this.handle,
+      this.remote_path,
+      offset,
+      buffer,
+      this.thread_id
+    );
   }
 }
