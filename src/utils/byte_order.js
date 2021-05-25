@@ -1,10 +1,10 @@
 export const is_big_endian_system =
-    new Uint8Array(new Uint32Array([ 0x12345678 ]).buffer)[0] === 0x12;
+  new Uint8Array(new Uint32Array([0x12345678]).buffer)[0] === 0x12;
 
 export const is_little_endian_system =
-    new Uint8Array(new Uint32Array([ 0x12345678 ]).buffer)[0] === 0x78;
+  new Uint8Array(new Uint32Array([0x12345678]).buffer)[0] === 0x78;
 
-export const i8_to_ui8_array = num => {
+export const i8_to_ui8_array = (num) => {
   if (typeof num === 'string' || num instanceof String) {
     num = parseInt(num, 10);
   }
@@ -21,7 +21,7 @@ export const ui8_array_to_i8 = (ar, offset) => {
   return buffer.readInt8(0);
 };
 
-export const ui8_to_ui8_array = num => {
+export const ui8_to_ui8_array = (num) => {
   if (typeof num === 'string' || num instanceof String) {
     num = parseInt(num, 10);
   }
@@ -38,7 +38,7 @@ export const ui8_array_to_ui8 = (ar, offset) => {
   return buffer.readUInt8(0);
 };
 
-export const i16_to_be_ui8_array = num => {
+export const i16_to_be_ui8_array = (num) => {
   if (typeof num === 'string' || num instanceof String) {
     num = parseInt(num, 10);
   }
@@ -56,7 +56,7 @@ export const be_ui8_array_to_i16 = (ar, offset) => {
   return buffer.readInt16BE(0);
 };
 
-export const ui16_to_be_ui8_array = num => {
+export const ui16_to_be_ui8_array = (num) => {
   if (typeof num === 'string' || num instanceof String) {
     num = parseInt(num, 10);
   }
@@ -74,7 +74,7 @@ export const be_ui8_array_to_ui16 = (ar, offset) => {
   return buffer.readUInt16BE(0);
 };
 
-export const i32_to_be_ui8_array = num => {
+export const i32_to_be_ui8_array = (num) => {
   if (typeof num === 'string' || num instanceof String) {
     num = parseInt(num, 10);
   }
@@ -92,7 +92,7 @@ export const be_ui8_array_to_i32 = (ar, offset) => {
   return buffer.readInt32BE(0);
 };
 
-export const ui32_to_be_ui8_array = num => {
+export const ui32_to_be_ui8_array = (num) => {
   if (typeof num === 'string' || num instanceof String) {
     num = parseInt(num, 10);
   }

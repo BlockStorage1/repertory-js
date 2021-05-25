@@ -1,6 +1,6 @@
 import Socket from 'net';
 
-import * as constants from '../utils/constants'
+import * as constants from '../utils/constants';
 
 import packet from './packet';
 
@@ -33,13 +33,16 @@ export default class connection {
     if (!this.socket) {
       try {
         await new Promise((resolve, reject) => {
-          this.socket =
-            Socket.createConnection(this.port, this.host_or_ip, err => {
+          this.socket = Socket.createConnection(
+            this.port,
+            this.host_or_ip,
+            (err) => {
               if (err) {
-                return reject(err)
+                return reject(err);
               }
-              return resolve()
-            });
+              return resolve();
+            }
+          );
         });
       } catch (err) {
         return Promise.reject(new Error(`'connect()' failed: ${err}`));
@@ -57,7 +60,7 @@ export default class connection {
       buffer = null;
     };
 
-    this.socket.on('data', chunk => {
+    this.socket.on('data', (chunk) => {
       buffer = buffer ? Buffer.concat([buffer, chunk]) : chunk;
       if (buffer.length > 4) {
         const size = buffer.readUInt32BE(0);
@@ -71,19 +74,20 @@ export default class connection {
 
             const response = new packet(this.password);
             response.buffer = new Uint8Array(packet_data);
-            response.decrypt()
-            .then(() => {
-              resolve(response)
-            })
-            .catch(e => {
-              reject(e)
-            })
+            response
+              .decrypt()
+              .then(() => {
+                resolve(response);
+              })
+              .catch((e) => {
+                reject(e);
+              });
           }
         }
       }
     });
 
-    this.socket.on('error', e => {
+    this.socket.on('error', (e) => {
       if (this.reject) {
         const reject = this.reject;
 
@@ -115,7 +119,7 @@ export default class connection {
         this.connected = false;
       }
     } catch (e) {
-      console.log(e)
+      console.log(e);
     }
   }
 
@@ -131,7 +135,7 @@ export default class connection {
     return new Promise((resolve, reject) => {
       this.reject = reject;
       this.resolve = resolve;
-      this.socket.write(Buffer.from(packet.buffer), null, err => {
+      this.socket.write(Buffer.from(packet.buffer), null, (err) => {
         if (err) {
           this.cleanup_handlers();
           reject(err);

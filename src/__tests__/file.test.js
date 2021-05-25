@@ -1,13 +1,11 @@
 import file from '../io/file';
 
-jest.mock('../ops/index.js', () => (
-  {
-    ...(jest.requireActual('../ops/index.js')),
-    close_file: jest.fn(),
-  }
-));
+jest.mock('../ops/index.js', () => ({
+  ...jest.requireActual('../ops/index.js'),
+  close_file: jest.fn(),
+}));
 
-import {close_file} from '../ops/index';
+import { close_file } from '../ops/index';
 
 test(`can close a closed file`, async () => {
   const f = new file();

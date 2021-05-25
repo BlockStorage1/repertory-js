@@ -63,7 +63,7 @@
  *
  * @constructor
  */
-var JSChaCha20 = function(key, nonce, counter) {
+var JSChaCha20 = function (key, nonce, counter) {
   if (typeof counter === 'undefined') {
     counter = 0;
   }
@@ -175,7 +175,7 @@ var JSChaCha20 = function(key, nonce, counter) {
   this._byteCounter = 0;
 };
 
-JSChaCha20.prototype._chacha = function() {
+JSChaCha20.prototype._chacha = function () {
   var mix = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
   var i = 0;
   var b = 0;
@@ -221,7 +221,7 @@ JSChaCha20.prototype._chacha = function() {
  * @param {number} d
  * @private
  */
-JSChaCha20.prototype._quarterround = function(output, a, b, c, d) {
+JSChaCha20.prototype._quarterround = function (output, a, b, c, d) {
   output[d] = this._rotl(output[d] ^ (output[a] += output[b]), 16);
   output[b] = this._rotl(output[b] ^ (output[c] += output[d]), 12);
   output[d] = this._rotl(output[d] ^ (output[a] += output[b]), 8);
@@ -242,7 +242,7 @@ JSChaCha20.prototype._quarterround = function(output, a, b, c, d) {
  * @return {number}
  * @private
  */
-JSChaCha20.prototype._get32 = function(data, index) {
+JSChaCha20.prototype._get32 = function (data, index) {
   return (
     data[index++] ^
     (data[index++] << 8) ^
@@ -259,7 +259,7 @@ JSChaCha20.prototype._get32 = function(data, index) {
  * @return {number}
  * @private
  */
-JSChaCha20.prototype._rotl = function(data, shift) {
+JSChaCha20.prototype._rotl = function (data, shift) {
   return (data << shift) | (data >>> (32 - shift));
 };
 
@@ -269,7 +269,7 @@ JSChaCha20.prototype._rotl = function(data, shift) {
  * @param {Uint8Array} data
  * @return {Uint8Array}
  */
-JSChaCha20.prototype.encrypt = function(data) {
+JSChaCha20.prototype.encrypt = function (data) {
   return this._update(data);
 };
 
@@ -279,7 +279,7 @@ JSChaCha20.prototype.encrypt = function(data) {
  * @param {Uint8Array} data
  * @return {Uint8Array}
  */
-JSChaCha20.prototype.decrypt = function(data) {
+JSChaCha20.prototype.decrypt = function (data) {
   return this._update(data);
 };
 
@@ -290,7 +290,7 @@ JSChaCha20.prototype.decrypt = function(data) {
  * @return {Uint8Array}
  * @private
  */
-JSChaCha20.prototype._update = function(data) {
+JSChaCha20.prototype._update = function (data) {
   if (!(data instanceof Uint8Array) || data.length === 0) {
     throw new Error('Data should be type of bytes (Uint8Array) and not empty!');
   }

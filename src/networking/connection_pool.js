@@ -9,18 +9,18 @@ export default class connection_pool {
     this.password = password;
     if (pool_size > 1) {
       this.pool = new Pool({
-        connect : {host : host_or_ip, port : port},
-        connectTimeout : 5000,
-        pool : {max : pool_size, min : 2}
+        connect: { host: host_or_ip, port: port },
+        connectTimeout: 5000,
+        pool: { max: pool_size, min: 2 },
       });
     } else {
       throw new Error("'pool_size' must be > 1");
     }
   }
 
-  host_or_ip = "";
+  host_or_ip = '';
   next_thread_id = 1;
-  password = "";
+  password = '';
   port = 20000;
   pool;
   shutdown = false;
@@ -48,16 +48,19 @@ export default class connection_pool {
       };
 
       try {
-        const result = await new connection(this.host_or_ip, this.port,
-                                            this.password, socket)
-                           .send(method_name, packet,
-                                 optional_thread_id || socket.thread_id);
+        const result = await new connection(
+          this.host_or_ip,
+          this.port,
+          this.password,
+          socket
+        ).send(method_name, packet, optional_thread_id || socket.thread_id);
         cleanup();
         return result;
       } catch (err) {
         cleanup();
         return Promise.reject(
-            new Error(`'send(${method_name})' failed: ${err}`));
+          new Error(`'send(${method_name})' failed: ${err}`)
+        );
       }
     } catch (err) {
       return Promise.reject(new Error(`'acquire()' socket failed: ${err}`));

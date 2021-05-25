@@ -1,4 +1,4 @@
-import {get_version, instance_id, package_json} from '../utils/constants'
+import { get_version, instance_id, package_json } from '../utils/constants';
 
 const uuid = require('uuid');
 
