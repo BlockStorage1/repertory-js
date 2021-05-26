@@ -1,7 +1,6 @@
 import connection from '../networking/connection';
 import packet from '../networking/packet';
-
-const Socket = require('net');
+import Socket from 'net';
 
 test(`connect fails when error occurs during createConnection`, async () => {
   const mock_create = (port, host, cb) => {

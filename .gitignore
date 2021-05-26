@@ -1,4 +1,6 @@
-package-lock.json
-.idea/
 node_modules/
-coverage/
+.vscode/
+dist/
+backup/
+.idea/
+/package-lock.json
