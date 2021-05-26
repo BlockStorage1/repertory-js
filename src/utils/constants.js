@@ -1,4 +1,4 @@
-const { v4: uuidv4 } = require('uuid');
+import {v4 as uuidv4} from 'uuid';
 import _package_json from '../../package.json';
 
 export const instance_id = uuidv4();

@@ -1,6 +1,5 @@
-import { get_version, instance_id, package_json } from '../utils/constants';
-
-const uuid = require('uuid');
+import {get_version, instance_id, package_json} from '../utils/constants';
+import * as uuid from 'uuid';
 
 test(`can read 'package.json'`, () => {
   console.log(package_json);
