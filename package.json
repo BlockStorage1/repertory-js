@@ -23,15 +23,22 @@
     "altcoin",
     "cryptocurrency"
   ],
-  "main": "dist/repertory-js.mjs",
-  "module": "dist/repertory-js.mjs",
+  "main": "dist/cjs/index.js",
+  "module": "dist/mjs/index.js",
+  "exports": {
+    ".": {
+      "import": "./dist/mjs/index.js",
+      "require": "./dist/cjs/index.js"
+    }
+  },
   "files": [
-    "dist"
+    "dist/cjs",
+    "dist/mjs"
   ],
   "scripts": {
-    "build": "rollup -c",
+    "build": "rollup -c && ./fixup",
     "test": "jest",
-    "prepublish": "rollup -c --silent"
+    "prepublish": "rollup -c --silent && ./fixup"
   },
   "dependencies": {
     "int64-buffer": "^1.0.0",
