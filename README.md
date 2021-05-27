@@ -55,7 +55,7 @@ also be set to a strong, random password.
 ## Example API Usage
 
 ```javascript
-import * as rep from 'repertory-js';
+import * as rep from "@blockstorage/repertory-js";
 
 
 // Repertory host settings
