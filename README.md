@@ -56,6 +56,7 @@ also be set to a strong, random password.
 
 ```javascript
 import * as rep from "@blockstorage/repertory-js";
+//const rep = require("@blockstorage/repertory-js");
 
 
 // Repertory host settings
