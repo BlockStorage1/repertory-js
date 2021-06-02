@@ -56,6 +56,7 @@ also be set to a strong, random password.
 
 ```javascript
 import * as rep from "@blockstorage/repertory-js";
+//const rep = require("@blockstorage/repertory-js");
 
 
 // Repertory host settings
@@ -78,6 +79,9 @@ const conn = await rep.create_pool(8, MY_HOST_OR_IP, MY_PORT, MY_TOKEN);
   const conn = await rep.connect(MY_HOST_OR_IP, MY_PORT, MY_TOKEN);
 */
 
+/* Disconnect when complete 
+  await conn.disconnect();
+*/
 
 //************************************************************************************************//
 //             Step 2. Create an 'api' instance using the connection pool / connection            //
@@ -93,6 +97,9 @@ const api = rep.create_api(conn);
 //------------------------------------------------------------------------------------------------//
 //                          *********** Directory Operations ***********                          //
 //------------------------------------------------------------------------------------------------//
+
+// Check if directory exists
+const exists = await api.directory.exists('/my_directory');
 
 // List directory contents
 await api.directory.list('/', async (remote_path, page_count, get_page) => {
@@ -125,6 +132,9 @@ await api.directory.remove('/test')
 //------------------------------------------------------------------------------------------------//
 //                            *********** File Operations ***********                             //
 //------------------------------------------------------------------------------------------------//
+
+// Check if file exists
+const exists = await api.file.exists('/my_file.txt')
 
 // Delete a file
 await api.file.delete('/my_file.txt')
