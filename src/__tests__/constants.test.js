@@ -14,7 +14,7 @@ test(`'instance_id' is valid`, () => {
 
 test(`'version' can be read from 'package.json'`, () => {
   console.log(get_version());
-  expect(get_version()).toBe('1.3.1-r3');
+  expect(get_version()).toBe('1.3.1-r4');
 });
 
 test(`'version' can be overridden by environment variable`, () => {
