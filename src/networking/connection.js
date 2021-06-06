@@ -60,6 +60,13 @@ export default class connection {
       this.cleanup_handlers();
       buffer = null;
     };
+    if (this.socket._socket) {
+      this.socket._socket.setNoDelay(true);
+      this.socket._socket.setKeepAlive(true);
+    } else {
+      this.socket.setNoDelay(true);
+      this.socket.setKeepAlive(true);
+    }
 
     this.socket.on('data', (chunk) => {
       buffer = buffer ? Buffer.concat([buffer, chunk]) : chunk;

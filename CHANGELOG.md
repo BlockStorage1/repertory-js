@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.3.1-r4
+## 1.3.3-r1
 - Support writing base64 string data
 
 ## 1.3.1-r3
