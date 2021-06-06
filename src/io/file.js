@@ -89,4 +89,20 @@ export default class file {
       this.thread_id
     );
   }
+
+  async write_base64(offset, base64_string) {
+    if (this.handle === null) {
+      return Promise.reject(
+        new Error("'write_base64()' failed: invalid handle")
+      );
+    }
+    return ops.write_base64_file(
+      this.conn,
+      this.handle,
+      this.remote_path,
+      offset,
+      base64_string,
+      this.thread_id
+    );
+  }
 }

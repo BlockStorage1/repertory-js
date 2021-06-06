@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.3.1-r4
+- Support writing base64 string data
+
 ## 1.3.1-r3
 - Added directory/file exists
 - Fix unit tests
