@@ -7,3 +7,13 @@ test('can construct a packet', () => {
   expect(p.buffer).toBeNull();
   expect(p.decode_offset).toEqual(0);
 });
+
+test('can encrypt and decrypt a packet', async () => {
+  console.log('testing');
+  const p = new packet('my password');
+  p.encode_utf8('moose');
+  await p.encrypt();
+  await p.decrypt();
+  const str = p.decode_utf8();
+  expect(str).toEqual('moose');
+});

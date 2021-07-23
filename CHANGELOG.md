@@ -1,8 +1,9 @@
 # Changelog
 
-## 1.3.3-r1
+## 1.4.0-r1
+- Switched packet encryption to XChaCha20-Poly1305
+- Allow external XChaCha20-Poly1305 encryption/decryption
 - Support writing base64 string data
-- Allow external ChaCha20 encryption/decryption
 - Renamed 'delete/delete_file' to 'remove/remove_file'
 
 ## 1.3.1-r3
