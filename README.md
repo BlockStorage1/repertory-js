@@ -47,10 +47,6 @@ also be set to a strong, random password.
     * `TEST_HOST`
     * `TEST_PASSWORD`
     * `TEST_PORT`
-* To override the version being sent to `repertory`, set the following variable:
-    * `REPERTORY_JS_FORCE_VERSION`
-        * NOTE: This variable is primarily used for debugging/testing purposes and should normally
-          NOT be set.
 
 ## Example API Usage
 

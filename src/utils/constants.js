@@ -13,5 +13,4 @@ export const setCustomEncryption = (ce) => {
 
 export const instance_id = uuidv4();
 export const package_json = _package_json;
-export const get_version = () =>
-  process.env.REPERTORY_JS_FORCE_VERSION || _package_json.version;
+export const get_version = () => _package_json.version;

@@ -14,13 +14,5 @@ test(`'instance_id' is valid`, () => {
 
 test(`'version' can be read from 'package.json'`, () => {
   console.log(get_version());
-  expect(get_version()).toBe('1.3.1-r4');
-});
-
-test(`'version' can be overridden by environment variable`, () => {
-  console.log(process.env);
-  process.env.REPERTORY_JS_FORCE_VERSION = '1.3.0';
-  console.log(get_version());
-  expect(get_version()).toBe('1.3.0');
-  console.log(process.env);
+  expect(get_version()).toBe('1.4.0-r1');
 });
