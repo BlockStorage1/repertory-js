@@ -42,7 +42,7 @@
   },
   "dependencies": {
     "@stablelib/xchacha20poly1305": "^1.0.1",
-    "blake2": "^5.0.0",
+    "blake2b": "^2.1.4",
     "int64-buffer": "^1.0.0",
     "text-encoding": "^0.7.0",
     "uuid": "^8.3.2"
