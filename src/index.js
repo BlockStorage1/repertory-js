@@ -1,6 +1,5 @@
 import file from './io/file';
 import connection from './networking/connection';
-import connection_pool from './networking/connection_pool';
 import * as ops from './ops';
 
 export * as byte_order from './utils/byte_order';
@@ -9,7 +8,13 @@ export { default as packet } from './networking/packet';
 
 export const connect = async (host_or_ip, port, password) => {
   const conn = new connection(host_or_ip, port, password);
-  await conn.connect();
+  try {
+    await conn.connect();
+  } catch (e) {
+    await conn.disconnect();
+    throw e;
+  }
+
   return conn;
 };
 
@@ -85,10 +90,6 @@ export const create_api = (conn) => {
   };
 };
 
-export const create_pool = async (pool_size, host_or_ip, port, password) => {
-  if (pool_size <= 1) {
-    return connect(host_or_ip, port, password);
-  }
-
-  return new connection_pool(pool_size, host_or_ip, port, password);
+export const create = async (host_or_ip, port, password) => {
+  return connect(host_or_ip, port, password);
 };

@@ -39,21 +39,21 @@ export default class connection {
             this.host_or_ip,
             (err) => {
               if (err) {
-                console.log(err);
+                console.error(err);
                 return reject(err);
               }
 
               this.reject = reject;
               this.resolve = resolve;
+
+              this.connected = true;
+              this.setup_socket();
             }
           );
         });
       } catch (err) {
         return Promise.reject(new Error(`'connect()' failed: ${err}`));
       }
-
-      this.connected = true;
-      this.setup_socket();
     }
   }
 
@@ -88,6 +88,7 @@ export default class connection {
               };
             };
 
+            this.buffer = null;
             const response = new packet(this.password);
             response.buffer = new Uint8Array(packet_data);
             response
@@ -100,7 +101,7 @@ export default class connection {
                 }
               })
               .catch((e) => {
-                console.log(e);
+                console.error(e);
                 const { reject } = complete();
                 if (reject) {
                   reject(e);
@@ -118,7 +119,7 @@ export default class connection {
         cleanup();
 
         this.connected = false;
-        console.log(e);
+        console.error(e);
         if (reject) {
           reject(e);
         }
@@ -132,7 +133,7 @@ export default class connection {
         cleanup();
 
         this.connected = false;
-        console.log('socket closed');
+        console.warn('socket closed');
         if (reject) {
           reject(new Error('socket closed'));
         }
@@ -149,7 +150,7 @@ export default class connection {
         this.connected = false;
       }
     } catch (e) {
-      console.log(e);
+      console.error(e);
     }
   }
 
@@ -160,7 +161,7 @@ export default class connection {
     packet.encode_top_utf8(constants.instance_id);
     packet.encode_top_ui32(0); // Service flags
     packet.encode_top_utf8(constants.get_version());
-    packet.encode_top_utf8(nonce);
+    packet.encode_top_utf8(this.nonce);
     await packet.encrypt();
     packet.encode_top_ui32(packet.buffer.length);
     return new Promise((resolve, reject) => {

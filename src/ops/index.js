@@ -167,14 +167,14 @@ export const download_file = async (
       try {
         await src.close();
       } catch (err) {
-        console.log(err);
+        console.error(err);
       }
       try {
         if (fd !== undefined) {
           fs.closeSync(fd);
         }
       } catch (err) {
-        console.log(err);
+        console.error(err);
       }
     };
 
@@ -466,14 +466,14 @@ export const upload_file = async (
       try {
         fs.closeSync(src_fd);
       } catch (err) {
-        console.log(err);
+        console.error(err);
       }
       try {
         if (f) {
           await f.close();
         }
       } catch (err) {
-        console.log(err);
+        console.error(err);
       }
     };
     try {
