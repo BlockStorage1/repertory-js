@@ -14,5 +14,5 @@ test(`'instance_id' is valid`, () => {
 
 test(`'version' can be read from 'package.json'`, () => {
   console.log(get_version());
-  expect(get_version()).toBe('1.4.0-r1');
+  expect(get_version()).toBe('2.0.0-r1');
 });

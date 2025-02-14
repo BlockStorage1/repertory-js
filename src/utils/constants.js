@@ -14,3 +14,4 @@ export const setCustomEncryption = (ce) => {
 export const instance_id = uuidv4();
 export const package_json = _package_json;
 export const get_version = () => _package_json.version;
+export const RW_BUFFER_SIZE = 1024 * 1024;
