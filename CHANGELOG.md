@@ -3,6 +3,7 @@
 ## 2.0.0-r1
 
 - Integrated `repertory` v2.0 changes
+- Removed connection pool
 
 ## 1.4.0-r1
 
